@@ -251,7 +251,9 @@ What building a test app's `Wireframe` and `Design` screens through the Service 
 
 - **After Service Studio restarts, reconnect from Claude Code.** Claude Code doesn't retry a connection it lost: the server is back up, but the agent's tools stay unavailable until you run `/mcp` and reconnect `servicestudio`.
 - **After a restart, the agent needs a new session token.** The server's instructions say to keep reusing the first token, but tokens don't survive a Service Studio restart: the old one is rejected with "requires a valid session token". The agent requests a new one, and Service Studio may ask you to approve it.
-- **Don't identify a module by the key the agent lists.** The same module was listed with a different key after a restart, though its contents were unchanged. Identify it by name and by what it contains.
+- **Pick the module by its tab.** Current Service Studio builds speak MCP contract 2: the agent lists the open modules with `listOpenModules` and passes a row's `tabId` as the module to work on. A name or key open in two tabs is refused as ambiguous instead of guessed. The tool that listed modules on older builds, `listApps`, no longer exists. Not verified in this project yet: the contract 2 tools haven't been used here.
+- **On older builds, don't trust the listed key.** With `listApps`, the same module was listed with a different key after a restart, though its contents were unchanged. Whatever the build, confirm the module by name and by what it contains before editing it.
+- **Keep the agent's skill on the server's contract.** The Service Studio skill (`servicestudio-mcp-oml`) comes from [OutSystems/outsystems11-mcp](https://github.com/OutSystems/outsystems11-mcp). The MCP Server dialog's "Your agent also needs the Service Studio skills" note is always shown; it doesn't check what is installed. Install with `scripts\install.ps1` from that repository; it replaces `~/.claude/skills/servicestudio-mcp-oml` and keeps no copy, so back up a skill you edited first. The new skill loads in the next session.
 
 **Editing:**
 
